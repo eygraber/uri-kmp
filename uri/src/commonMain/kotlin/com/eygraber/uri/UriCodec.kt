@@ -153,8 +153,6 @@ public object UriCodec {
       current = nextAllowed
     }
 
-    ByteArray(0).decodeToString()
-
     // Encoded could still be null at this point if s is empty.
     return encoded?.toString() ?: s
   }
