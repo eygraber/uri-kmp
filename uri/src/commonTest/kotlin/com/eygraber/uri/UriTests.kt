@@ -22,11 +22,11 @@ import com.eygraber.uri.parts.PathPart
 import com.eygraber.uri.uris.HierarchicalUri
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import kotlin.test.fail
 
 class UriTest {
   @Test
@@ -267,11 +267,8 @@ class UriTest {
     // Make sure the original URI is still intact.
     assertEquals(2, first.pathSegments.size)
     assertEquals("b", first.lastPathSegment)
-    runCatching {
+    assertFailsWith<IndexOutOfBoundsException> {
       first.pathSegments[2]
-      fail()
-    }.onFailure {
-      if(it !is IndexOutOfBoundsException) throw it
     }
     assertEquals(null, Uri.EMPTY.lastPathSegment)
     val withC = Uri.parse("foo:/a/b/").buildUpon().appendPath("c").build()
