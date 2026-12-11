@@ -647,6 +647,8 @@ style:
     active: true
   RedundantConstructorKeyword:
     active: true
+  RedundantExplicitOperatorCall:
+    active: true
   RedundantExplicitType:
     active: true
   RedundantVisibilityModifier:

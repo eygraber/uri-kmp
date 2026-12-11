@@ -9,7 +9,7 @@ android-sdk-target = "33"
 
 conventions = "0.0.107"
 
-detekt = "2.0.0-alpha.7"
+detekt = "2.0.0-alpha.8"
 
 dokka = "2.3.1"
 
